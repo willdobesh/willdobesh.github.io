@@ -320,6 +320,15 @@ var SPOTS=[
   "mine": ""
  },
  {
+  "slug": "loafer-mountain",
+  "name": "Loafer Mountain Trail",
+  "city": "Salem",
+  "type": "outdoors",
+  "text": "For those looking for a little more adventure, Loafer Mountain Trail offers a challenging hike with some incredible views of Utah Valley. Accessible from the Nebo Loop up Payson Canyon, the trail takes you through mountain forests and open ridgelines. It's a great reminder of just how much there is to explore in our own backyard.",
+  "q": "Loafer Mountain Trailhead Nebo Loop UT",
+  "mine": ""
+ },
+ {
   "slug": "the-barn",
   "name": "The Barn",
   "city": "Spanish Fork",
@@ -388,6 +397,15 @@ var SPOTS=[
   "city": "Salem",
   "type": "family",
   "text": "A spring-fed pond in the middle of Salem with fishing, ducks to feed, playgrounds and walking bridges. In winter the city lights it up for Pond Town Christmas.",
+  "q": "Salem Pond Salem UT",
+  "mine": ""
+ },
+ {
+  "slug": "salem-days",
+  "name": "Salem Days",
+  "city": "Salem",
+  "type": "family",
+  "text": "Every August, Salem brings its community together for a week of activities and small-town traditions. From the parade and live entertainment, to the cardboard boat races and fireworks at Salem Pond, there is something for everyone to enjoy. It's a great opportunity to get to know your neighbors and experience the community spirit that makes Salem unique.",
   "q": "Salem Pond Salem UT",
   "mine": ""
  },
@@ -507,13 +525,31 @@ var SPOTS=[
   "text": "FrontRunner ends in Provo today. UTA plans new stations in Springville, Spanish Fork and Payson, with Spanish Fork's on the west side of I-15 between Center Street and 400 North, where the city is planning homes, offices and shops. It's still in environmental review and preliminary design with no construction funding yet. UTA's long-range plan targets the early 2030s.",
   "q": "Center Street and I-15 Spanish Fork UT",
   "mine": ""
+ },
+ {
+  "slug": "salem-hills",
+  "name": "Salem Hills Area",
+  "city": "Salem",
+  "type": "coming",
+  "text": "As Salem continues to grow, the Salem Hills area is becoming home to some of the city's newer residential communities. With beautiful mountain views, tons of new construction, and easy access to the rest of Salem, this area is worth keeping an eye on. It's an example of how Salem is growing while still maintaining much of its small-town feel.",
+  "q": "Salem Hills Salem UT",
+  "mine": ""
+ },
+ {
+  "slug": "woodland-hills-elk-ridge",
+  "name": "Elk Ridge & Woodland Hills",
+  "city": "Salem",
+  "type": "nearby",
+  "text": "Tucked against the mountains just south of Salem are the two small towns of Elk Ridge and Woodland Hills. Both are almost entirely residential, with very little commercial development, and residents rely on neighboring cities for most of their everyday shopping and dining. What these communities lack in commercial space, they make up for with beautiful valley views, quiet streets, and close proximity to the mountains.",
+  "q": "Elk Ridge UT",
+  "mine": ""
  }
 ];
 /* ===== End spots ===== */
 
 (function(){
   var CITIES=["Springville","Spanish Fork","Salem","Payson","Santaquin"];
-  var TYPES={outdoors:"Outdoors",local:"Local favorites",family:"Family",culture:"History and culture",coming:"What's coming"};
+  var TYPES={outdoors:"Outdoors",local:"Local favorites",family:"Family",culture:"History and culture",coming:"What's coming",nearby:"Nearby towns"};
   var PHOTO_DIR="New%20Construction%20Checklist/Marketing%202026/";
   var state={city:"all",type:"all"};
   function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
@@ -556,7 +592,7 @@ var SPOTS=[
       el.hidden=!show;if(show)n++;
     });
     var where=state.city==="all"?"South County":state.city;
-    var what=state.type==="all"?"spots":state.type==="coming"?(n===1?"upcoming project":"upcoming projects"):TYPES[state.type].toLowerCase()+" spots";
+    var what=state.type==="all"?"spots":state.type==="coming"?(n===1?"upcoming project":"upcoming projects"):state.type==="nearby"?(n===1?"nearby town":"nearby towns"):TYPES[state.type].toLowerCase()+" spots";
     document.getElementById("count").textContent=n?(n+" "+what+" in "+where):"Nothing here yet for that combination. Try another city or type.";
     try{var u=new URL(location.href);state.city==="all"?u.searchParams.delete("city"):u.searchParams.set("city",slugify(state.city));state.type==="all"?u.searchParams.delete("type"):u.searchParams.set("type",state.type);history.replaceState(null,"",u);}catch(e){}
   }
